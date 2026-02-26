@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManonShop FF Converter</title>
+<style>
+:root { --primary: #f87171; --accent: #fbbf24; --bg: #0f172a; }
+body { background-color: var(--bg); color: white; font-family: 'Trebuchet MS', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+.card { background: #1e293b; padding: 25px; border-radius: 20px; box-shadow: 0 0 20px rgba(248, 113, 113, 0.2); border: 1px solid #334155; width: 360px; text-align: center; }
+h2 { color: var(--primary); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+.input-box { margin-bottom: 15px; text-align: left; }
+label { font-size: 0.8rem; color: #94a3b8; margin-left: 5px; }
+input { width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #334155; background: #0f172a; color: white; font-size: 1.2rem; box-sizing: border-box; outline: none; transition: 0.3s; }
+input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(248, 113, 113, 0.3); }
+button { flex: 1; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s; text-transform: uppercase; font-size: 0.75rem; }
+.btn-blue { background: var(--primary); color: #0f172a; }
+.btn-gold { background: var(--accent); color: #0f172a; }
+button:active { transform: scale(0.95); }
+.info { font-size: 0.7rem; color: #94a3b8; margin-top: 10px; }
+.payment { margin-top: 15px; display: flex; justify-content: space-around; }
+.payment div { background: #334155; padding: 8px 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.payment div:hover { background: var(--primary); }
+.frais { font-size: 0.75rem; color: #fbbf24; margin-top: 5px; }
+.rate { margin-top: 10px; font-size: 0.7rem; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>💎 ManonShop FF</h2>
+
+<div class="input-box">
+    <label>J'ai cet argent (FCFA) :</label>
+    <input type="number" id="valeurFcfa" placeholder="Ex: 1000">
+    <p class="frais">Frais : 300 FCFA</p>
+    <button class="btn-blue" onclick="convertirEnDiamants()" style="width: 100%; margin-top: 8px;">
+        Calculer les Diamants ➔
+    </button>
+</div>
+
+<hr style="border: 0.5px solid #334155; margin: 20px 0;">
+
+<div class="input-box">
+    <label>Je veux ces diamants :</label>
+    <input type="number" id="valeurDiamants" placeholder="Ex: 100">
+    <p class="frais">Frais : 300 FCFA</p>
+    <button class="btn-gold" onclick="convertirEnPrix()" style="width: 100%; margin-top: 8px;">
+        Calculer le Prix (FCFA) ➔
+    </button>
+</div>
+
+<p class="rate">Taux officiel : 1💎 ≈ 6.56 FCFA</p>
+
+<div class="payment">
+    <div onclick="payer('Wave')">Wave</div>
+    <div onclick="payer('Orange Money')">Orange Money</div>
+</div>
+
+<p class="info">Contact/WhatsApp : <b>73065026</b></p>
+</div>
+
+<script>
+const TAUX = 6.56;
+const FRAIS = 300;
+
+function convertirEnDiamants() {
+    const fcfa = parseFloat(document.getElementById('valeurFcfa').value);
+    if(fcfa > 0) {
+        const resultat = Math.floor(fcfa / TAUX);
+        document.getElementById('valeurDiamants').value = resultat;
+    } else {
+        alert("Entrez un montant supérieur à 0");
+    }
+}
+
+function convertirEnPrix() {
+    const diamants = parseFloat(document.getElementById('valeurDiamants').value);
+    if(diamants > 0) {
+        const resultat = Math.round(diamants * TAUX);
+        document.getElementById('valeurFcfa').value = resultat;
+    } else {
+        alert("Entrez un nombre de diamants supérieur à 0");
+    }
+}
+
+function payer(methode) {
+    const fcfa = document.getElementById('valeurFcfa').value || '';
+    const diamants = document.getElementById('valeurDiamants').value || '';
+    const message = `Bonjour, je souhaite payer ${fcfa} FCFA pour ${diamants} diamants via ${methode}`;
+    const numero = '22373065026'; // ton numéro WhatsApp complet avec indicatif +223
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(message)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
